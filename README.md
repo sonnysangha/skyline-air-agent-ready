@@ -147,48 +147,16 @@ The Inspector doesn't have production-level security boundaries, so only use it 
 
 ## 6. Rebuild the upgrade yourself with Modern Web Guidance (optional)
 
-This is how `starter/` became `finished/`. Work on a copy, so you can compare against the original.
+Install the skill in the `starter` folder:
 
 ```bash
-cp -R starter my-site
-cd my-site
-git init && git add -A && git commit -m "Starter"
-```
-
-**Install the skill for your coding agent.** Pick your agent (Claude Code, Gemini CLI, Cursor and so on) from the list:
-
-```bash
+cd starter
 npx modern-web-guidance@latest install
 ```
 
-**Upgrade the site.** Ask your coding agent:
+Then ask your coding agent:
 
 > Use the Modern Web Guidance skill to audit this site and upgrade it to modern web best practices for performance and accessibility
-
-**Allow the WebMCP guides.** WebMCP is still an origin-trial feature, so its guides stay locked until you opt in. Run this yourself in a normal terminal. It refuses to run from inside a coding agent, on purpose:
-
-```bash
-npx modern-web-guidance@latest set-allow-origin-trials
-```
-
-**Add the tools.** Ask your coding agent:
-
-> Add WebMCP tools to this site so an agent can search, filter, list and select flights
-
-**Check the result.** Serve it on a third port, then repeat steps 2, 4 and 5 against it:
-
-```bash
-cd ..
-npx serve my-site -l 3002
-```
-
-To see everything the agent changed, run this inside `my-site`:
-
-```bash
-git diff --stat
-```
-
-You can also audit any existing project with `npx modern-web-guidance@latest legacy-scan .`
 
 ---
 
