@@ -80,11 +80,6 @@ npx lighthouse http://localhost:3001 --preset=desktop --view
 
 Each report opens in your browser. Scores move a few points from run to run, so run each one 2 or 3 times.
 
-### Why the starter scores lower
-- **Performance:** it ships full-size 2400px PNG images (about 12 MB). There's no resizing, no modern formats (AVIF/WebP), no `srcset`, no lazy loading and no priority hint on the hero image. On top of that, CSS and fonts block rendering.
-- **Accessibility, SEO and Agentic browsing:** there are missing labels and meaningful structure, which makes the page harder for screen readers, search engines and AI agents to understand.
-- **The finished site** follows the Modern Web Guidance guides: responsive AVIF/WebP images, `fetchpriority="high"` on the hero, lazy-loaded deal images, one preloaded variable font, inline critical CSS, proper labels and landmarks. The whole page weighs about 130 KB.
-
 ---
 
 ## 3. Turn on WebMCP in Chrome
