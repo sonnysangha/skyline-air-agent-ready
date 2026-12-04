@@ -158,6 +158,14 @@ Then ask your coding agent:
 
 > Use the Modern Web Guidance skill to audit this site and upgrade it to modern web best practices for performance and accessibility
 
+**Allow the WebMCP guides.** WebMCP is still an origin-trial feature, so Modern Web Guidance keeps its WebMCP guides locked until you opt in. Run this yourself in a normal terminal. It refuses to run from inside a coding agent, on purpose, so that you choose when to use experimental features:
+
+```bash
+npx modern-web-guidance@latest set-allow-origin-trials
+```
+
+It asks you to confirm, then saves `"allowOriginTrials": true` in a `.mwgrc` file at your project root. Your coding agent can now load the WebMCP guides. Commit `.mwgrc` to share the opt-in with your team.
+
 ---
 
 ## 7. Ship WebMCP to real users: origin trial
