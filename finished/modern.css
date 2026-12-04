@@ -1,0 +1,8 @@
+@font-face { font-family: "Inter"; src: url(fonts/inter-var.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { color-scheme: light; accent-color: var(--blue); }
+body { font-size-adjust: from-font; }
+:focus-visible { outline: 3px solid #F9AB00; outline-offset: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.flight-list > li { content-visibility: auto; contain-intrinsic-size: auto 76px; }
+form[toolname]:tool-form-active { outline: 2px dashed var(--blue); outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) { .flight { transition: border-color .15s; } .flight:hover { border-color: var(--blue); } }

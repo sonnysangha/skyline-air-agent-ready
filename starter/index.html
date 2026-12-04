@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skyline Air | Flights from Dubai</title>
+  <meta name="description" content="Skyline Air is a demo airline. Search sample flights from Dubai to London, Paris, Tokyo and New York.">
+  <link rel="stylesheet" href="css/design-tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body id="top">
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="#top" aria-label="Skyline Air home">
+        <svg class="logo-mark" viewBox="0 0 28 28" aria-hidden="true">
+          <rect width="28" height="28" rx="7" fill="#1A5FD1"/>
+          <path d="M5 13.2 22.5 6.5 18.2 21.5 13.9 16.4 5 13.2Z" fill="#fff"/>
+          <path d="M13.9 16.4 12.6 21.5 15.3 18.6Z" fill="#DCE6F7"/>
+        </svg>
+        <span>Skyline Air</span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="#book">Book</a></li>
+          <li><a href="#manage">Manage booking</a></li>
+          <li><a href="#manage">Check in</a></li>
+          <li><a href="#deals">Deals</a></li>
+        </ul>
+      </nav>
+      <button class="signin" type="button" id="signin">Sign in</button>
+    </div>
+  </header>
+  <p class="notice" id="notice" role="status" hidden></p>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-img" src="img/hero-master.png" alt="">
+    <div class="hero-copy">
+      <div class="wrap">
+        <h1 id="hero-title">Where to next?</h1>
+        <p>Nonstop from Dubai to the cities you love. Fares from $139.</p>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="wrap">
+      <section class="search-card" id="book" aria-label="Search flights">
+        <form id="search-form" novalidate>
+          <fieldset class="trip">
+            <legend>Trip type</legend>
+            <label><input type="radio" name="trip" value="return" checked> Return</label>
+            <label><input type="radio" name="trip" value="oneway"> One way</label>
+          </fieldset>
+
+          <div class="fields" id="fields">
+            <div class="field">
+              <label for="from">From</label>
+              <input id="from" name="from" value="DXB" list="origin-list" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="to">To</label>
+              <input id="to" name="to" list="destination-list" placeholder="City or airport, e.g. London" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="depart">Depart</label>
+              <input id="depart" name="depart" type="date">
+            </div>
+            <div class="field" id="return-field">
+              <label for="return">Return</label>
+              <input id="return" name="return" type="date">
+            </div>
+            <div class="field">
+              <label for="pax">Passengers</label>
+              <select id="pax" name="pax">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+              </select>
+            </div>
+            <button class="btn" type="submit">Search flights</button>
+          </div>
+
+          <datalist id="origin-list">
+            <option value="DXB">
+            <option value="Dubai">
+            <option value="Abu Dhabi">
+            <option value="Doha">
+          </datalist>
+          <datalist id="destination-list">
+            <option value="London">
+            <option value="Paris">
+            <option value="Tokyo">
+            <option value="New York">
+            <option value="Abu Dhabi">
+            <option value="Doha">
+            <option value="Mumbai">
+            <option value="Singapore">
+          </datalist>
+
+          <p class="form-error" id="form-error" role="alert"></p>
+        </form>
+      </section>
+    </div>
+
+    <section class="section" id="results" aria-labelledby="results-title" hidden>
+      <div class="wrap">
+        <h2 id="results-title">Flights</h2>
+        <div class="results-layout">
+          <aside class="filters" aria-label="Filter flights">
+            <h3>Filters</h3>
+            <div class="row">
+              <label class="check"><input type="checkbox" id="nonstop"> Nonstop only</label>
+            </div>
+            <div class="row">
+              <label for="depart-after">Depart after <output id="depart-after-val" for="depart-after">00:00</output></label>
+              <input type="range" id="depart-after" min="0" max="23" step="1" value="0">
+            </div>
+            <div class="row">
+              <label for="cabin">Cabin</label>
+              <select id="cabin">
+                <option value="economy">Economy</option>
+                <option value="business">Business</option>
+                <option value="first">First</option>
+              </select>
+            </div>
+            <div class="row">
+              <label for="max-price">Max price <output id="max-price-val" for="max-price">$700</output></label>
+              <input type="range" id="max-price" min="100" max="700" step="1" value="700">
+            </div>
+            <div class="row">
+              <label for="sort">Sort by</label>
+              <select id="sort">
+                <option value="price">Cheapest first</option>
+                <option value="depart">Earliest departure</option>
+                <option value="duration">Shortest</option>
+              </select>
+            </div>
+          </aside>
+
+          <div>
+            <p class="result-meta" id="result-meta" aria-live="polite"></p>
+            <h3 class="leg-title">Outbound</h3>
+            <ul class="flight-list" id="flight-list"></ul>
+            <p class="empty" id="empty" hidden>No flights match these filters. Try a higher max price or fewer filters.</p>
+            <div id="return-leg" hidden>
+              <h3 class="leg-title">Return</h3>
+              <p class="result-meta" id="return-meta"></p>
+              <ul class="flight-list" id="return-list"></ul>
+              <p class="empty" id="return-empty" hidden>No return flights match these filters.</p>
+            </div>
+            <p class="select-status" id="select-status" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="deals" aria-labelledby="deals-title">
+      <div class="wrap">
+        <h2 id="deals-title">Popular from Dubai</h2>
+        <ul class="deals">
+          <li>
+            <button class="deal" type="button" data-city="London">
+              <img class="deal-img" src="img/london-master.png" alt="London skyline">
+              <span class="deal-body">
+                <h3>London</h3>
+                <p>Return from <strong>$289</strong></p>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button class="deal" type="button" data-city="Paris">
+              <img class="deal-img" src="img/paris-master.png" alt="Paris skyline">
+              <span class="deal-body">
+                <h3>Paris</h3>
+                <p>Return from <strong>$312</strong></p>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button class="deal" type="button" data-city="Tokyo">
+              <img class="deal-img" src="img/tokyo-master.png" alt="Tokyo skyline">
+              <span class="deal-body">
+                <h3>Tokyo</h3>
+                <p>Return from <strong>$498</strong></p>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button class="deal" type="button" data-city="New York">
+              <img class="deal-img" src="img/newyork-master.png" alt="New York skyline">
+              <span class="deal-body">
+                <h3>New York</h3>
+                <p>Return from <strong>$455</strong></p>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="manage" aria-labelledby="manage-title">
+      <div class="wrap">
+        <h2 id="manage-title">Manage your booking</h2>
+        <form class="manage" id="manage-form" novalidate>
+          <div class="field">
+            <label for="ref">Booking reference</label>
+            <input id="ref" name="ref" placeholder="e.g. SKY123" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="last">Last name</label>
+            <input id="last" name="last" autocomplete="family-name">
+          </div>
+          <button class="btn" type="submit">Find booking</button>
+        </form>
+        <p class="booking-result" id="booking-result" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Skyline Air is a demo airline made for this video. Fares and flights are sample data.</p>
+    </div>
+  </footer>
+
+  <script src="js/flights-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+/* Skyline Air: site-specific styles. Builds on design-tokens.css. */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/inter-latin-400-normal.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/inter-latin-500-normal.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/inter-latin-600-normal.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/inter-latin-700-normal.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 800; font-display: swap; src: url("../fonts/inter-latin-800-normal.woff") format("woff"); }
+
+[hidden] { display: none !important; }
+
+:focus-visible { outline: 3px solid #8FB4F5; outline-offset: 2px; }
+
+.logo span { white-space: nowrap; }
+.signin:hover { background: rgba(255, 255, 255, .08); }
+
+.notice { margin: 0; padding: 10px 20px; background: #E8F0FD; color: var(--navy); font-size: 14px; font-weight: 600; text-align: center; }
+
+/* Hero copy sits in a centred column, as in the design */
+.hero-copy .wrap { max-width: 500px; }
+.hero h1 { max-width: none; }
+
+/* Search card */
+.trip label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.trip input { margin: 0; }
+.form-error { color: #B42318; font-size: 14px; font-weight: 600; margin: 12px 0 0; }
+.form-error:empty { display: none; }
+@media (min-width: 901px) {
+  .fields.is-oneway { grid-template-columns: 1.2fr 1.2fr 1fr .8fr auto; }
+}
+
+/* Results */
+.flight .times sup { font-size: 12px; font-weight: 700; vertical-align: super; margin-left: 2px; }
+.flight .btn.select { margin: 0; }
+.flight .stops { margin-top: 2px; }
+.select-status { margin: 14px 0 0; color: var(--good); font-weight: 600; font-size: 14px; }
+.select-status:empty { display: none; }
+.filters input[type=range] { accent-color: var(--blue); margin: 4px 0 0; }
+.filters .row label { cursor: default; }
+.filters .check { cursor: pointer; }
+.filters .check input { margin: 0; }
+.empty { margin: 10px 0 0; }
+.leg-title { font-size: 16px; margin: 18px 0 8px; }
+.flight.is-open { border-color: var(--blue); }
+.flight .fares { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; }
+.flight .fare { border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.flight .fare.current { border-color: var(--blue); background: #f2f6fd; }
+.flight .fare h4 { margin: 0 0 4px; font-size: 15px; }
+.flight .fare .amt { font-size: 20px; font-weight: 800; }
+.flight .fare .amt small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
+.flight .fare ul { margin: 8px 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+.flight .fare .seats { margin: 0; font-size: 13px; font-weight: 600; color: var(--good); }
+.flight .fare .seats.none { color: var(--muted); }
+
+/* Deal cards are buttons so they can be used with the keyboard */
+.deal { display: block; width: 100%; padding: 0; margin: 0; border: 1px solid var(--line); font: inherit; color: inherit; text-align: left; cursor: pointer; background: var(--card); }
+.deal:hover { border-color: var(--blue); }
+.deal-body { display: block; padding: 12px 14px 14px; }
+.deal h3 { display: block; }
+.deal p { display: block; }
+
+/* Manage booking */
+.manage .btn { height: 48px; }
+.booking-result { min-height: 1.5em; font-size: 15px; }
+.booking-result:not(:empty) { color: var(--ink); font-weight: 600; }
+
+/* Tablet */
+@media (max-width: 900px) {
+  .hero-copy .wrap { max-width: 420px; }
+}
+
+/* Phone */
+@media (max-width: 600px) {
+  .wrap { padding: 0 16px; }
+  .site-header .wrap { gap: 12px; }
+  .logo { font-size: 18px; }
+  .signin { margin-left: auto; padding: 6px 12px; }
+  .hero h1 { font-size: 30px; }
+  .hero p { font-size: 16px; }
+  .hero-copy .wrap { max-width: none; }
+  .search-card { margin-top: -60px; padding: 16px; }
+  .fields { grid-template-columns: 1fr; }
+  .fields .btn { grid-column: auto; width: 100%; }
+  .section { padding-top: 28px; }
+  .flight { grid-template-columns: 1fr auto; gap: 10px 12px; padding: 14px; }
+  .flight .select { grid-column: 1 / -1; width: 100%; }
+  .flight .times { font-size: 18px; }
+  .flight .price { font-size: 20px; }
+  .flight .fares { grid-template-columns: 1fr; }
+  .deals { grid-template-columns: 1fr; }
+  .deal-body { padding: 10px 12px 12px; }
+  .manage { padding: 16px; }
+  .site-footer { margin-top: 36px; }
+}

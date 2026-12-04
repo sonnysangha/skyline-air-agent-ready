@@ -1,0 +1,71 @@
+/* Skyline Air: shared visual design for both builds */
+:root { --navy:#0E2A5C; --blue:#1A5FD1; --blue-dark:#144AA6; --ink:#16202E; --muted:#556070; --line:#D9DEE6; --bg:#F4F6FA; --card:#FFFFFF; --good:#137A3A; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; font-size: 16px; }
+a { color: var(--blue); }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.site-header { background: var(--navy); color: #fff; }
+.site-header .wrap { display: flex; align-items: center; gap: 28px; min-height: 64px; }
+.logo { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; font-size: 20px; letter-spacing: -.01em; }
+.logo svg, .logo .logo-mark { width: 28px; height: 28px; }
+.nav { display: flex; gap: 22px; margin: 0; padding: 0; list-style: none; }
+.nav a { color: #DCE6F7; text-decoration: none; font-weight: 500; font-size: 15px; }
+.nav a:hover { color: #fff; }
+.signin { margin-left: auto; background: transparent; color: #fff; border: 1px solid #6F86B3; border-radius: 999px; padding: 7px 16px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.hero { position: relative; color: #fff; }
+.hero-img { display: block; width: 100%; height: 420px; object-fit: cover; }
+.hero-bg { height: 420px; background-size: cover; background-position: center; }
+.hero-copy { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; }
+.hero h1 { font-size: 44px; line-height: 1.1; margin: 0 0 8px; font-weight: 800; letter-spacing: -.02em; max-width: 14ch; text-shadow: 0 2px 16px rgba(0,0,0,.25); }
+.hero p { margin: 0; font-size: 18px; max-width: 40ch; text-shadow: 0 1px 8px rgba(0,0,0,.3); }
+.search-card { position: relative; margin: -70px auto 0; background: var(--card); border-radius: 16px; box-shadow: 0 12px 40px rgba(14,42,92,.18); padding: 20px 22px 22px; color: var(--ink); }
+.trip { display: flex; gap: 18px; margin: 0 0 14px; padding: 0; border: 0; font-size: 15px; }
+.trip legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.fields { display: grid; grid-template-columns: 1.2fr 1.2fr 1fr 1fr .8fr auto; gap: 12px; align-items: end; }
+.field label, .field .lbl { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.field input, .field select, .field .inp { width: 100%; height: 48px; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; font: inherit; color: var(--ink); background: #fff; }
+.btn { height: 48px; padding: 0 22px; border: 0; border-radius: 10px; background: var(--blue); color: #fff; font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.btn:hover { background: var(--blue-dark); }
+.section { padding: 36px 0 8px; }
+.section h2 { font-size: 24px; margin: 0 0 16px; letter-spacing: -.01em; }
+.results-layout { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: start; }
+.filters { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.filters h3 { font-size: 16px; margin: 0 0 12px; }
+.filters .row { margin-bottom: 16px; }
+.filters label, .filters .lbl { font-size: 14px; font-weight: 600; display: block; margin-bottom: 6px; }
+.filters .check { display: flex; gap: 8px; align-items: center; font-weight: 500; }
+.filters input[type=range] { width: 100%; }
+.filters output, .filters .val { font-weight: 700; color: var(--blue); }
+.filters select { width: 100%; height: 40px; border: 1px solid var(--line); border-radius: 8px; padding: 0 8px; font: inherit; background: #fff; }
+.result-meta { color: var(--muted); margin: 0 0 10px; font-size: 14px; }
+.flight-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.flight { display: grid; grid-template-columns: 1fr auto auto; gap: 16px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+.flight .times { font-size: 20px; font-weight: 700; }
+.flight .sub { color: var(--muted); font-size: 14px; }
+.flight .stops { font-size: 14px; font-weight: 600; }
+.flight .stops.nonstop { color: var(--good); }
+.flight .price { font-size: 22px; font-weight: 800; text-align: right; }
+.flight .price small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
+.flight .select { height: 40px; padding: 0 16px; }
+.empty { color: var(--muted); padding: 20px; background: var(--card); border: 1px dashed var(--line); border-radius: 12px; }
+.deals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; list-style: none; padding: 0; margin: 0; }
+.deal { background: var(--card); border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+.deal img, .deal .deal-img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; }
+.deal .deal-body { padding: 12px 14px 14px; }
+.deal h3 { margin: 0; font-size: 17px; }
+.deal p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+.deal strong { color: var(--ink); }
+.manage { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.booking-result { margin-top: 12px; color: var(--muted); }
+.site-footer { margin-top: 48px; background: var(--navy); color: #C9D4EA; font-size: 14px; padding: 28px 0; }
+.site-footer a { color: #fff; }
+@media (max-width: 900px) {
+  .fields { grid-template-columns: 1fr 1fr; }
+  .fields .btn { grid-column: 1 / -1; }
+  .results-layout { grid-template-columns: 1fr; }
+  .deals { grid-template-columns: 1fr 1fr; }
+  .nav { display: none; }
+  .hero h1 { font-size: 34px; }
+  .manage { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyline Air: Book flights</title>
+<meta name="description" content="Search and book Skyline Air flights. Find the cheapest nonstop fares from Dubai to London, Paris, Tokyo and New York.">
+<!-- WebMCP origin trial token (register at developer.chrome.com/origintrials). Not needed for local testing with the flag. -->
+<!-- <meta http-equiv="origin-trial" content="YOUR_ORIGIN_TRIAL_TOKEN"> -->
+<link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231A5FD1'/%3E%3Cpath d='M6 19l20-8-6 12-3-4z' fill='white'/%3E%3C/svg%3E">
+<style>/* Skyline Air: shared visual design for both builds */
+:root { --navy:#0E2A5C; --blue:#1A5FD1; --blue-dark:#144AA6; --ink:#16202E; --muted:#556070; --line:#D9DEE6; --bg:#F4F6FA; --card:#FFFFFF; --good:#137A3A; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; font-size: 16px; }
+a { color: var(--blue); }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.site-header { background: var(--navy); color: #fff; }
+.site-header .wrap { display: flex; align-items: center; gap: 28px; min-height: 64px; }
+.logo { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; font-size: 20px; letter-spacing: -.01em; }
+.logo svg, .logo .logo-mark { width: 28px; height: 28px; }
+.nav { display: flex; gap: 22px; margin: 0; padding: 0; list-style: none; }
+.nav a { color: #DCE6F7; text-decoration: none; font-weight: 500; font-size: 15px; }
+.nav a:hover { color: #fff; }
+.signin { margin-left: auto; background: transparent; color: #fff; border: 1px solid #6F86B3; border-radius: 999px; padding: 7px 16px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.hero { position: relative; color: #fff; }
+.hero-img { display: block; width: 100%; height: 420px; object-fit: cover; }
+.hero-bg { height: 420px; background-size: cover; background-position: center; }
+.hero-copy { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; }
+.hero h1 { font-size: 44px; line-height: 1.1; margin: 0 0 8px; font-weight: 800; letter-spacing: -.02em; max-width: 14ch; text-shadow: 0 2px 16px rgba(0,0,0,.25); }
+.hero p { margin: 0; font-size: 18px; max-width: 40ch; text-shadow: 0 1px 8px rgba(0,0,0,.3); }
+.search-card { position: relative; margin: -70px auto 0; background: var(--card); border-radius: 16px; box-shadow: 0 12px 40px rgba(14,42,92,.18); padding: 20px 22px 22px; color: var(--ink); }
+.trip { display: flex; gap: 18px; margin: 0 0 14px; padding: 0; border: 0; font-size: 15px; }
+.trip legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.fields { display: grid; grid-template-columns: 1.2fr 1.2fr 1fr 1fr .8fr auto; gap: 12px; align-items: end; }
+.field label, .field .lbl { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.field input, .field select, .field .inp { width: 100%; height: 48px; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; font: inherit; color: var(--ink); background: #fff; }
+.btn { height: 48px; padding: 0 22px; border: 0; border-radius: 10px; background: var(--blue); color: #fff; font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.btn:hover { background: var(--blue-dark); }
+.section { padding: 36px 0 8px; }
+.section h2 { font-size: 24px; margin: 0 0 16px; letter-spacing: -.01em; }
+.results-layout { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: start; }
+.filters { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.filters h3 { font-size: 16px; margin: 0 0 12px; }
+.filters .row { margin-bottom: 16px; }
+.filters label, .filters .lbl { font-size: 14px; font-weight: 600; display: block; margin-bottom: 6px; }
+.filters .check { display: flex; gap: 8px; align-items: center; font-weight: 500; }
+.filters input[type=range] { width: 100%; }
+.filters output, .filters .val { font-weight: 700; color: var(--blue); }
+.filters select { width: 100%; height: 40px; border: 1px solid var(--line); border-radius: 8px; padding: 0 8px; font: inherit; background: #fff; }
+.result-meta { color: var(--muted); margin: 0 0 10px; font-size: 14px; }
+.flight-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.flight { display: grid; grid-template-columns: 1fr auto auto; gap: 16px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+.flight .times { font-size: 20px; font-weight: 700; }
+.flight .sub { color: var(--muted); font-size: 14px; }
+.flight .stops { font-size: 14px; font-weight: 600; }
+.flight .stops.nonstop { color: var(--good); }
+.flight .price { font-size: 22px; font-weight: 800; text-align: right; }
+.flight .price small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
+.flight .select { height: 40px; padding: 0 16px; }
+.flight.is-selected { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+.fares { grid-column: 1 / -1; list-style: none; margin: 4px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.fare { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.fare.is-active { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 6%, var(--card)); }
+.fare h4 { margin: 0 0 4px; font-size: 15px; }
+.fare .amt { font-size: 20px; font-weight: 800; }
+.fare .amt small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
+.fare ul { margin: 8px 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+.fare .seats { margin: 0; font-size: 13px; font-weight: 600; color: var(--good); }
+.fare .seats.sold-out { color: var(--muted); }
+@media (max-width: 720px) { .fares { grid-template-columns: 1fr; } }
+.empty { color: var(--muted); padding: 20px; background: var(--card); border: 1px dashed var(--line); border-radius: 12px; }
+.deals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; list-style: none; padding: 0; margin: 0; }
+.deal { background: var(--card); border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+.deal img, .deal .deal-img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; }
+.deal .deal-body { padding: 12px 14px 14px; }
+.deal h3 { margin: 0; font-size: 17px; }
+.deal p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+.deal strong { color: var(--ink); }
+.manage { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.booking-result { margin-top: 12px; color: var(--muted); }
+.site-footer { margin-top: 48px; background: var(--navy); color: #C9D4EA; font-size: 14px; padding: 28px 0; }
+.site-footer a { color: #fff; }
+@media (max-width: 900px) {
+  .fields { grid-template-columns: 1fr 1fr; }
+  .fields .btn { grid-column: 1 / -1; }
+  .results-layout { grid-template-columns: 1fr; }
+  .deals { grid-template-columns: 1fr 1fr; }
+  .nav { display: none; }
+  .hero h1 { font-size: 34px; }
+  .manage { grid-template-columns: 1fr; }
+}
+</style>
+<style>@font-face { font-family: "Inter"; src: url(fonts/inter-var.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { color-scheme: light; accent-color: var(--blue); }
+body { font-size-adjust: from-font; }
+:focus-visible { outline: 3px solid #F9AB00; outline-offset: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.leg-title { font-size: 17px; margin: 18px 0 10px; }
+.leg-title:first-of-type { margin-top: 0; }
+.flight-list > li { content-visibility: auto; contain-intrinsic-size: auto 76px; }
+form[toolname]:tool-form-active { outline: 2px dashed var(--blue); outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) { .flight { transition: border-color .15s; } .flight:hover { border-color: var(--blue); } }
+</style>
+<script src="flights-data.js" defer></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Skyline Air home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1A5FD1"/><path d="M6 19l20-8-6 12-3-4z" fill="#fff"/></svg>
+      Skyline Air
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="#search">Book</a></li>
+        <li><a href="#manage">Manage booking</a></li>
+        <li><a href="#manage">Check in</a></li>
+        <li><a href="#deals">Deals</a></li>
+      </ul>
+    </nav>
+    <button class="signin" type="button">Sign in</button>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <picture>
+      <source type="image/avif" srcset="img/hero-800.avif 800w, img/hero-1280.avif 1280w, img/hero-1920.avif 1920w" sizes="100vw">
+      <source type="image/webp" srcset="img/hero-800.webp 800w, img/hero-1280.webp 1280w, img/hero-1920.webp 1920w" sizes="100vw">
+      <img class="hero-img" src="img/hero-1280.webp" alt="" width="1280" height="720" fetchpriority="high">
+    </picture>
+    <div class="hero-copy"><div class="wrap">
+      <h1>Where to next?</h1>
+      <p>Nonstop from Dubai to the cities you love. Fares from $139.</p>
+    </div></div>
+  </div>
+
+  <div class="wrap">
+    <search class="search-card" id="search">
+      <form id="search-form" action="/search" method="get" aria-labelledby="search-title">
+        <h2 id="search-title" class="visually-hidden">Search flights</h2>
+        <fieldset class="trip">
+          <legend>Trip type</legend>
+          <label><input type="radio" name="trip" value="return" checked> Return</label>
+          <label><input type="radio" name="trip" value="oneway"> One way</label>
+        </fieldset>
+        <div class="fields">
+          <div class="field">
+            <label for="origin">From</label>
+            <input id="origin" name="origin" list="airports" value="DXB" required autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="next">
+          </div>
+          <div class="field">
+            <label for="destination">To</label>
+            <input id="destination" name="destination" list="airports" placeholder="City or airport, e.g. LON" required autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="next">
+          </div>
+          <div class="field">
+            <label for="depart">Depart</label>
+            <input id="depart" name="depart" type="date" required>
+          </div>
+          <div class="field">
+            <label for="return">Return</label>
+            <input id="return" name="return" type="date">
+          </div>
+          <div class="field">
+            <label for="passengers">Passengers</label>
+            <select id="passengers" name="passengers">
+              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+            </select>
+          </div>
+          <button class="btn" type="submit">Search flights</button>
+        </div>
+        <datalist id="airports"></datalist>
+      </form>
+    </search>
+
+    <section class="section" id="results" aria-labelledby="results-title" hidden>
+      <h2 id="results-title">Flights</h2>
+      <div class="results-layout">
+        <search>
+          <form class="filters" id="filters" aria-labelledby="filters-title">
+            <h3 id="filters-title">Filters</h3>
+            <div class="row"><label class="check"><input type="checkbox" id="nonstop" name="nonstop"> Nonstop only</label></div>
+            <div class="row">
+              <label for="depart-after">Depart after <output for="depart-after" id="depart-after-out">00:00</output></label>
+              <input type="range" id="depart-after" name="departAfter" min="0" max="23" step="1" value="0">
+            </div>
+            <div class="row">
+              <label for="cabin">Cabin</label>
+              <select id="cabin" name="cabin">
+                <option value="economy">Economy</option>
+                <option value="business">Business</option>
+                <option value="first">First</option>
+              </select>
+            </div>
+            <div class="row">
+              <label for="max-price">Max price <output for="max-price" id="max-price-out">$700</output></label>
+              <input type="range" id="max-price" name="maxPrice" min="100" max="700" step="10" value="700">
+            </div>
+            <div class="row">
+              <label for="sort">Sort by</label>
+              <select id="sort" name="sort">
+                <option value="price">Cheapest first</option>
+                <option value="depart">Earliest departure</option>
+                <option value="duration">Shortest</option>
+              </select>
+            </div>
+          </form>
+        </search>
+        <div>
+          <p class="result-meta" id="result-meta" aria-live="polite"></p>
+          <h3 class="leg-title" id="outbound-title">Outbound</h3>
+          <ul class="flight-list" id="flight-list" aria-labelledby="outbound-title"></ul>
+          <div id="return-leg" hidden>
+            <h3 class="leg-title" id="return-title">Return</h3>
+            <p class="result-meta" id="return-meta" aria-live="polite"></p>
+            <ul class="flight-list" id="return-list" aria-labelledby="return-title"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="deals" aria-labelledby="deals-title">
+      <h2 id="deals-title">Popular from Dubai</h2>
+      <ul class="deals">
+        <li class="deal"><img src="img/london-400.webp" srcset="img/london-400.webp 400w, img/london-800.webp 800w" sizes="(max-width: 900px) 50vw, 280px" width="400" height="250" alt="London skyline at dusk" loading="lazy"><div class="deal-body"><h3>London</h3><p>Return from <strong>$289</strong></p></div></li>
+        <li class="deal"><img src="img/paris-400.webp" srcset="img/paris-400.webp 400w, img/paris-800.webp 800w" sizes="(max-width: 900px) 50vw, 280px" width="400" height="250" alt="Paris rooftops at sunset" loading="lazy"><div class="deal-body"><h3>Paris</h3><p>Return from <strong>$312</strong></p></div></li>
+        <li class="deal"><img src="img/tokyo-400.webp" srcset="img/tokyo-400.webp 400w, img/tokyo-800.webp 800w" sizes="(max-width: 900px) 50vw, 280px" width="400" height="250" alt="Tokyo towers at night" loading="lazy"><div class="deal-body"><h3>Tokyo</h3><p>Return from <strong>$498</strong></p></div></li>
+        <li class="deal"><img src="img/newyork-400.webp" srcset="img/newyork-400.webp 400w, img/newyork-800.webp 800w" sizes="(max-width: 900px) 50vw, 280px" width="400" height="250" alt="New York skyline in the morning" loading="lazy"><div class="deal-body"><h3>New York</h3><p>Return from <strong>$455</strong></p></div></li>
+      </ul>
+    </section>
+
+    <section class="section" id="manage" aria-labelledby="manage-title">
+      <h2 id="manage-title">Manage your booking</h2>
+      <!-- WebMCP declarative tool: browsers without WebMCP ignore these attributes -->
+      <form class="manage" id="booking-form" action="/booking" method="post"
+            toolname="find_booking"
+            tooldescription="Find an existing Skyline Air booking using the booking reference and the passenger's last name.">
+        <div class="field">
+          <label for="ref">Booking reference</label>
+          <input id="ref" name="ref" required minlength="6" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false"
+                 toolparamdescription="Six-character booking reference, e.g. SKY123">
+        </div>
+        <div class="field">
+          <label for="last-name">Last name</label>
+          <input id="last-name" name="lastName" required autocomplete="family-name">
+        </div>
+        <button class="btn" type="submit">Find booking</button>
+      </form>
+      <p class="booking-result" id="booking-result" aria-live="polite"></p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Skyline Air is a demo airline made for this video. Fares and flights are sample data.</div>
+</footer>
+</body>
+</html>
