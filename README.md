@@ -9,6 +9,10 @@ Two versions of the same airline site:
 
 Each site has a badge in its header (Starter / Finished), so you always know which one you're looking at.
 
+| Starter (:3000) | Finished (:3001) |
+|---|---|
+| ![Starter site](docs/screenshots/01-starter.png) | ![Finished site](docs/screenshots/02-finished.png) |
+
 Both are plain HTML, CSS and JavaScript. There's no build step and nothing to install except a static file server.
 
 ---
@@ -80,6 +84,14 @@ npx lighthouse http://localhost:3001 --preset=desktop --view
 
 Each report opens in your browser. Scores move a few points from run to run, so run each one 2 or 3 times.
 
+Starter (desktop):
+
+![Lighthouse scores for the starter: 73, 73, 96, 82, Agentic browsing 1/2](docs/screenshots/03-lighthouse-starter.png)
+
+Finished (desktop):
+
+![Lighthouse scores for the finished site: 100 in every category](docs/screenshots/04-lighthouse-finished.png)
+
 ---
 
 ## 3. Turn on WebMCP in Chrome
@@ -89,6 +101,8 @@ WebMCP lets a web page give AI agents **tools** they can call directly, such as 
 1. Go to `chrome://flags/#enable-webmcp-testing`
 2. Set **WebMCP for testing** to **Enabled**.
 3. Click **Relaunch**.
+
+![The WebMCP for testing flag in chrome://flags. Change Default to Enabled.](docs/screenshots/05-webmcp-flag.png)
 
 **Don't skip this.** Without the flag, DevTools still shows a WebMCP panel, but it stays empty.
 
@@ -117,6 +131,14 @@ If you see "WebMCP not available" instead, the flag isn't on yet.
 | `find_booking` | HTML form (declarative) | Look up a booking by reference and last name |
 
 4. Click `search_flights`, enter origin `DXB`, destination `LON` and a date such as `2026-12-18`, then click **Run tool**. The page updates, and the result appears in the panel.
+
+Here's the page after an agent called `search_flights` and then `set_filters` (nonstop only). The results and the filter panel update on their own:
+
+![Search results after the search_flights and set_filters tools ran](docs/screenshots/06-tools-search-results.png)
+
+And after `select_flight` for SK123, the fares open:
+
+![Economy, Business and First fares shown after select_flight](docs/screenshots/07-tools-select-flight.png)
 
 If the list is empty, reload the page with DevTools open.
 
