@@ -2,10 +2,10 @@
 
 Two versions of the same airline site:
 
-| Folder | What it is | Mobile Lighthouse |
-|---|---|---|
-| `starter/` | Built by an AI coding agent with no guidance and no expert review. No WebMCP. | Performance about 60, Accessibility 73, Best practices 96, SEO 82, Agentic browsing 50 |
-| `finished/` | The same site upgraded with [Modern Web Guidance](https://www.npmjs.com/package/modern-web-guidance), plus five WebMCP tools for AI agents | 100 in all five categories |
+| Folder | What it is | Lighthouse (desktop) | Lighthouse (mobile) |
+|---|---|---|---|
+| `starter/` | Built by an AI coding agent with no guidance and no expert review. No WebMCP. | Performance 73, Accessibility 73, Best practices 96, SEO 82, Agentic browsing 50 | Same, except Performance is about 60 |
+| `finished/` | The same site upgraded with [Modern Web Guidance](https://www.npmjs.com/package/modern-web-guidance), plus five WebMCP tools for AI agents | 100 in all five categories | 100 in all five categories |
 
 Each site has a badge in its header (Starter / Finished), so you always know which one you're looking at.
 
@@ -58,7 +58,7 @@ Lighthouse is a free tool built into Chrome. It tests a page and scores it out o
 1. Open http://localhost:3000 in a normal window. An Incognito window is better, because extensions can skew the scores.
 2. Open DevTools: `Cmd+Option+I` on Mac, `Ctrl+Shift+I` on Windows or Linux.
 3. Click the **Lighthouse** tab. If you can't see it, click `»` to find it.
-4. Set **Mode** to *Navigation* and **Device** to *Mobile*, and tick every category.
+4. Set **Mode** to *Navigation* and tick every category. **Device** can be *Desktop* or *Mobile*. Either one shows the gap. Mobile is stricter, so the starter's Performance score drops further (about 60 on mobile vs 73 on desktop). Use the same device for both sites.
 5. Click **Analyze page load** and wait about 30 seconds.
 6. Do the same on http://localhost:3001 and compare.
 
@@ -69,6 +69,13 @@ Make sure both servers are running, then:
 ```bash
 npx lighthouse http://localhost:3000 --view
 npx lighthouse http://localhost:3001 --view
+```
+
+That runs the mobile test, Lighthouse's default. For desktop, add `--preset=desktop`:
+
+```bash
+npx lighthouse http://localhost:3000 --preset=desktop --view
+npx lighthouse http://localhost:3001 --preset=desktop --view
 ```
 
 Each report opens in your browser. Scores move a few points from run to run, so run each one 2 or 3 times.
