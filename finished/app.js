@@ -2,6 +2,28 @@
 const { AIRPORTS, CABINS, search } = window.SkylineData;
 const $ = (id) => document.getElementById(id);
 
+// Store only checklist ticks. Keep the native controls usable if storage is blocked.
+const checklist = $('checklist').querySelector('form');
+for (const item of checklist.querySelectorAll('input[type="checkbox"]')) {
+  const key = `skyline.checklist.${item.name}`;
+  try {
+    item.checked = localStorage.getItem(key) === '1';
+  } catch {
+    continue;
+  }
+
+  const save = (checked) => {
+    try {
+      if (checked) localStorage.setItem(key, '1');
+      else localStorage.removeItem(key);
+    } catch {
+      // Storage may be disabled or full.
+    }
+  };
+  item.addEventListener('change', () => save(item.checked));
+  checklist.addEventListener('reset', () => save(false));
+}
+
 const state = {
   outbound: [], inbound: [], query: null,
   filters: { nonstopOnly: false, departAfter: 0, cabin: 'economy', maxPrice: CABINS.economy.maxPrice, sort: 'price' },
